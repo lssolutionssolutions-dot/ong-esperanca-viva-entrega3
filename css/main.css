@@ -1,0 +1,133 @@
+/* Centraliza o conteúdo principal e limita a largura para não “espalhar” */
+.section {
+  max-width: 900px;
+  margin: 0 auto 30px auto; /* centraliza e dá espaçamento inferior */
+}
+/* === AJUSTE FINAL QUEM SOMOS (ATIVIDADE 2 ORIGINAL) === */
+
+/* Centraliza e limita o conteúdo */
+.section {
+  max-width: 950px;
+  margin: 0 auto 30px auto;
+  text-align: center;
+}
+
+/* Logo da ONG centralizado com espaçamento maior */
+.section img.logo {
+  display: block;
+  margin: 20px auto;
+  width: 180px; /* tamanho ideal do logo */
+}
+
+/* Alinha as duas imagens lado a lado e iguais */
+.section .media-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px; /* espaçamento entre as imagens */
+  margin-top: 10px;
+}
+
+/* Tamanho fixo e proporcional para as imagens */
+.section .media-row img {
+  width: 250px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.section .media-row img:hover {
+  transform: scale(1.03);
+}
+
+/* Garantia de boa proporção no mobile */
+@media (max-width: 768px) {
+  .section .media-row {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .section .media-row img {
+    width: 80%;
+    height: auto;
+  }
+}
+/* === AJUSTE DE LARGURA PADRÃO PARA TODAS AS SEÇÕES === */
+main {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.section {
+  flex: 1 1 900px;
+  max-width: 950px;
+  margin: 0 auto 30px auto;
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-4);
+  text-align: center;
+}
+
+/* Garante que a barra lateral (galeria) mantenha proporção */
+aside {
+  width: 300px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  main {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  aside {
+    width: 90%;
+  }
+
+  .section {
+    width: 90%;
+  }
+}
+/* === MENSAGENS DE VALIDAÇÃO === */
+#msg {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-align: center;
+  transition: all 0.3s ease;
+  animation: fadeIn 0.6s ease forwards;
+}
+
+/* Sucesso */
+.success {
+  color: #1b5e20;
+  background-color: #e8f5e9;
+  border: 1px solid #66bb6a;
+  box-shadow: 0 2px 5px rgba(27, 94, 32, 0.2);
+}
+
+/* Erro */
+.error {
+  color: #c62828;
+  background-color: #ffebee;
+  border: 1px solid #ef5350;
+  box-shadow: 0 2px 5px rgba(198, 40, 40, 0.2);
+}
+
+/* Animação suave de entrada */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
